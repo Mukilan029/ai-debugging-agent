@@ -1,6 +1,6 @@
 # Trace
 
-[Download Trace.exe for Windows x64](https://github.com/Mukilan029/Trace/releases/latest/download/Trace.exe) · [All releases](https://github.com/Mukilan029/Trace/releases) · [MIT license](LICENSE)
+[Download Trace.exe for Windows x64](https://github.com/Mukilan029/ai-debugging-agent/releases/latest/download/Trace.exe) · [All releases](https://github.com/Mukilan029/ai-debugging-agent/releases) · [MIT license](LICENSE)
 
 Paste a public GitHub link to run a Python project's tests, investigate failures and review a patch. Ask Trace can explain a repository, discuss pasted code or answer general questions through OpenRouter's free router.
 
