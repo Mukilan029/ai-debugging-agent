@@ -1,0 +1,2 @@
+python -m PyInstaller --clean --noconfirm --onefile --windowed --name Trace --paths src --collect-data debugagent --add-data "src/debugagent/web:debugagent/web" --add-data "src/debugagent/migrations:debugagent/migrations" --hidden-import sqlalchemy.dialects.sqlite --hidden-import uvicorn.loops.asyncio --hidden-import uvicorn.protocols.http.h11_impl --hidden-import uvicorn.lifespan.on desktop.py
+if ($LASTEXITCODE) { throw "Trace build failed" }

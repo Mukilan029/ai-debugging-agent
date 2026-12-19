@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Trace / Debug runs</title>
+  <link rel="stylesheet" href="/static/tailwind.css">
+  <link rel="stylesheet" href="/static/style.css">
+  <script src="/static/htmx.js" defer></script>
+  <script src="/static/app.js" defer></script>
+</head>
+<body data-hosted="{{ hosted|int }}" data-connected="{{ connected|int }}">
+<header><nav aria-label="Workspace">
+  <a class="brand" href="#home"><svg width="29" height="29" viewBox="0 0 30 30" aria-hidden="true"><rect width="30" height="30" rx="8" fill="#ff8055"/><path d="M7 9h16M10 15h10M13 21h4" stroke="#211816" stroke-width="3"/></svg>Trace</a>
+  <a id="runs" href="#home">Runs</a>
+  <a id="bench" href="#bench">Benchmarks</a>
+  <small class="machine"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="4" width="20" height="14" rx="2"/><path d="M8 21h8M12 18v3M6 9l2 2-2 2m5 0h5"/></svg>{{ "Cloud worker" if hosted else "Local worker" }}</small>
+</nav></header>
+<main>
+<div role="alert" id="error"></div>
+<section id="home">
+  <div class="pageTitle"><h1>Debug runs</h1><a class="button" href="#demo">Try demo</a></div>
+  <div class="workspace">
+    <form id="form">
+      <h2>New investigation</h2>
+      <div id="tabs" role="group" aria-label="Bug report type">
+        <button type="button" class="on" data-mode="issue" aria-pressed="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="2" fill="currentColor"/></svg>GitHub link</button>
+        <button type="button" data-mode="traceback" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M4 6l6 6-6 6m9 0h7"/></svg>Traceback</button>
+        <button type="button" data-mode="test" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M8 3h8m-6 0v7L4 19q-1 2 2 2h12q3 0 2-2l-6-9V3M8 14h8"/></svg>Test ID</button>
+      </div>
+      <label id="urlLabel" for="url">Repository or issue URL</label>
+      <div class="url"><svg viewBox="0 0 24 24"><path d="M9 15l6-6M7 11l-2 2a5 5 0 0 0 7 7l3-3M17 13l2-2a5 5 0 0 0-7-7L9 6"/></svg><input type="url" id="url" required placeholder="https://github.com/owner/repo/issues/42"></div>
+      <p id="hint">Paste a repository to run pytest, or an issue link to investigate a specific bug.</p>
+      <div id="extra" hidden><label id="kind" for="bodyText"></label><textarea rows="5" id="bodyText"></textarea></div>
+      <div class="submit"><button class="primary" disabled><svg viewBox="0 0 24 24"><path d="M6 4v16l13-8z" fill="currentColor"/></svg>Start investigation</button><small>Public Python repositories using pytest</small></div>
+      <p role="alert" id="formError"></p>
+    </form>
+    <aside>
+      <h2>OpenRouter</h2>
+      {% if connected %}
+      <p class="ok">Connected · Free models only</p>
+      <form class="disconnect" action="/auth/openrouter/disconnect" method="post"><button>Disconnect</button></form>
+      {% else %}
+      <p>Use a free model with your OpenRouter account. No card or paid fallback required.</p>
+      <a class="button connect" href="/auth/openrouter/start">Connect OpenRouter</a>
+      {% endif %}
+      <p>Trace keeps the key in server memory for one hour. The model provider receives your report and selected code. Free usage limits apply.</p>
+      <p id="cloudStatus" role="status"></p>
+    </aside>
+  </div>
+  <div class="historyTitle"><h2>Recent runs <small id="count"></small></h2>
+    <input type="search" id="filter" placeholder="Filter by repo, ID or status" aria-label="Filter recent runs" hidden>
+  </div>
+  <div id="stats" hidden></div>
+  <div id="history" aria-label="Run history">Loading runs…</div>
+</section>
+<section id="detail" hidden></section><section id="benchmark" hidden></section>
+</main>
+<footer class="maker">
+  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 19V5l9 10 9-10v14M8 18l4 4 4-4"/></svg>
+  <span>Made by <strong>Mukilan</strong></span>
+</footer>
+</body>
+</html>

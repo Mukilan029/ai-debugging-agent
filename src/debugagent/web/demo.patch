@@ -1,0 +1,6 @@
+--- a/cart.py
++++ b/cart.py
+@@ -1,2 +1,2 @@
+ def double(n):
+-    return n
++    return n*2
